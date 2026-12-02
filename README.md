@@ -8,14 +8,7 @@ Preparar os dados do Superstore, calcular resumos de vendas e gerar um relatóri
 
 O projeto usa o dataset [Superstore Dataset no Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final). Baixe o CSV na página do Kaggle, salve na raiz do projeto com o nome `vendas.csv` e respeite as condições de uso da fonte. O CSV e os arquivos Excel gerados não são versionados.
 
-## Como executar em 3 comandos
 
-No PowerShell, na pasta do projeto, com Python 3.14.7:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe relatorio.py
 ```
 
 O terceiro comando equivale a `python relatorio.py` usando o interpretador da `.venv`. A planilha é criada como `relatorio_vendas_final.xlsx` na pasta do projeto. O notebook `projeto2.ipynb` chama as mesmas funções do script.
@@ -56,12 +49,4 @@ As tabelas têm filtros e linha de Total com fórmulas `SUM`. Na aba Por Categor
 - O período `AAAA-MM` distingue o mesmo mês em anos diferentes e deixa a série mensal legível.
 - Os intervalos dos gráficos vêm das tabelas e deixam a linha Total fora das séries.
 
-## Publicar no GitHub
 
-O script `publicar_github.ps1` cria o repositório público `gerador-relatorio-vendas-excel` (se ainda não existir), organiza commits descritivos e envia a branch `main`.
-
-1. Instale [Git for Windows](https://git-scm.com/download/win) e [GitHub CLI](https://cli.github.com/), depois abra um novo PowerShell.
-2. Autentique pelo navegador com `gh auth login`.
-3. Na pasta do projeto, execute `powershell -ExecutionPolicy Bypass -File .\publicar_github.ps1`.
-
-Para publicar como privado, use `-Visibility private`. O script não pede nem grava senha ou token no código.
