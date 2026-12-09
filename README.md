@@ -81,7 +81,9 @@ O painel lê `data/vendas.csv`. O arquivo atual é o conjunto público Superstor
 
 
 
-### Captura do painel
+### Capturas do painel
 
-![Prévia do painel de análise de vendas](docs/prints/painel_analise_vendas.png)
+![Visão geral: indicadores e vendas mensais](docs/prints/Captura%20de%20tela%202026-12-09%20095519.png)
+
+![Detalhes: lucro por região e subcategorias](docs/prints/Captura%20de%20tela%202026-12-09%20095545.png)
 
