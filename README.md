@@ -56,16 +56,6 @@ As tabelas têm filtros e linha de Total com fórmulas `SUM`. Na aba Por Categor
 - O período `AAAA-MM` distingue o mesmo mês em anos diferentes e deixa a série mensal legível.
 - Os intervalos dos gráficos vêm das tabelas e deixam a linha Total fora das séries.
 
-## Publicar no GitHub
-
-O script `publicar_github.ps1` publica o projeto no repositório privado `AlessandroSeven/Gerador-de-relat-rio-de-vendas-em-Excel` e envia a branch `main`.
-
-1. Instale [Git for Windows](https://git-scm.com/download/win) e [GitHub CLI](https://cli.github.com/), depois abra um novo PowerShell.
-2. Autentique pelo navegador com `gh auth login`.
-3. Na pasta do projeto, execute `powershell -ExecutionPolicy Bypass -File .\publicar_github.ps1`.
-
-O script não envia o CSV nem os relatórios Excel; não coloque dados pessoais ou comerciais no GitHub sem autorização.
-
 ## Painel interativo em Python
 
 Além do relatório Excel, o projeto oferece um painel web em Streamlit (`app.py`) com filtros por período, categoria e região; indicadores de vendas, lucro, margem e pedidos; gráficos mensais, por categoria e região; e tabela detalhada dos registros filtrados.
