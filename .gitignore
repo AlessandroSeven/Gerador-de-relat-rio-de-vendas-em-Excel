@@ -1,0 +1,32 @@
+# Ambientes Python
+.venv/
+venv/
+ENV/
+
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Checkpoints e saídas do Jupyter
+.ipynb_checkpoints/
+projeto2_executado.ipynb
+
+# Configurações locais da IDE
+.idea/
+*.iml
+
+# Dados de origem e relatórios gerados
+data/*.csv
+relatorios/*.xlsx
+vendas.csv
+relatorio*.xlsx
+~$*.xlsx
+
+# Clone local separado que não faz parte deste projeto
+/Gerador de relatório de vendas em Excel/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
