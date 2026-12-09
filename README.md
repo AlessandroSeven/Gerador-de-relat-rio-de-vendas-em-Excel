@@ -8,18 +8,6 @@ Preparar os dados do Superstore, calcular resumos de vendas e gerar um relatóri
 
 O projeto usa o dataset [Superstore Dataset no Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final). Baixe o CSV na página do Kaggle, salve em `data/vendas.csv` e respeite as condições de uso da fonte. O CSV e os arquivos Excel gerados não são versionados.
 
-## Como executar em 3 comandos
-
-No PowerShell, na pasta do projeto, com Python 3.14.7:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe relatorio.py
-```
-
-O terceiro comando equivale a `python relatorio.py` usando o interpretador da `.venv`. A planilha é criada em `relatorios/relatorio_vendas_final.xlsx`. O notebook `projeto2.ipynb` chama as mesmas funções do script.
-
 ## Conteúdo do relatório
 
 A planilha tem cinco abas:
