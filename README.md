@@ -81,3 +81,7 @@ O painel lê `data/vendas.csv`. O arquivo atual é o conjunto público Superstor
 
 
 
+### Captura do painel
+
+![Prévia do painel de análise de vendas](docs/prints/painel_analise_vendas.png)
+
