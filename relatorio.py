@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 
 import pandas as pd
 from openpyxl.chart import BarChart, LineChart, Reference
@@ -9,8 +9,8 @@ from openpyxl.utils.cell import range_boundaries
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
 BASE_DIR = Path(__file__).resolve().parent
-ARQUIVO_DADOS = BASE_DIR / "vendas.csv"
-ARQUIVO_RELATORIO = BASE_DIR / "relatorio_vendas_final.xlsx"
+ARQUIVO_DADOS = BASE_DIR / "data" / "vendas.csv"
+ARQUIVO_RELATORIO = BASE_DIR / "relatorios" / "relatorio_vendas_final.xlsx"
 
 ABAS_TABELAS = {
     "Por Categoria": "TabelaPorCategoria",
@@ -290,6 +290,7 @@ def exportar_excel(
     ]
     abas = {**resumos, "Por Categoria": por_categoria_excel, "Dados": dados}
 
+    caminho_saida.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(caminho_saida, engine="openpyxl") as writer:
         for nome_aba, dataframe in abas.items():
             dataframe.to_excel(writer, sheet_name=nome_aba, index=False)
@@ -354,3 +355,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
