@@ -1,4 +1,4 @@
-﻿# Gerador de Relatório de Vendas Excel
+# Gerador de Relatório de Vendas Excel
 
 ## Objetivo
 
@@ -6,7 +6,7 @@ Preparar os dados do Superstore, calcular resumos de vendas e gerar um relatóri
 
 ## Fonte dos dados
 
-O projeto usa o dataset [Superstore Dataset no Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final). Baixe o CSV na página do Kaggle, salve na raiz do projeto com o nome `vendas.csv` e respeite as condições de uso da fonte. O CSV e os arquivos Excel gerados não são versionados.
+O projeto usa o dataset [Superstore Dataset no Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final). Baixe o CSV na página do Kaggle, salve em `data/vendas.csv` e respeite as condições de uso da fonte. O CSV e os arquivos Excel gerados não são versionados.
 
 ## Como executar em 3 comandos
 
@@ -18,7 +18,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe relatorio.py
 ```
 
-O terceiro comando equivale a `python relatorio.py` usando o interpretador da `.venv`. A planilha é criada como `relatorio_vendas_final.xlsx` na pasta do projeto. O notebook `projeto2.ipynb` chama as mesmas funções do script.
+O terceiro comando equivale a `python relatorio.py` usando o interpretador da `.venv`. A planilha é criada em `relatorios/relatorio_vendas_final.xlsx`. O notebook `projeto2.ipynb` chama as mesmas funções do script.
 
 ## Conteúdo do relatório
 
@@ -58,10 +58,26 @@ As tabelas têm filtros e linha de Total com fórmulas `SUM`. Na aba Por Categor
 
 ## Publicar no GitHub
 
-O script `publicar_github.ps1` cria o repositório público `gerador-relatorio-vendas-excel` (se ainda não existir), organiza commits descritivos e envia a branch `main`.
+O script `publicar_github.ps1` publica o projeto no repositório privado `AlessandroSeven/Gerador-de-relat-rio-de-vendas-em-Excel` e envia a branch `main`.
 
 1. Instale [Git for Windows](https://git-scm.com/download/win) e [GitHub CLI](https://cli.github.com/), depois abra um novo PowerShell.
 2. Autentique pelo navegador com `gh auth login`.
 3. Na pasta do projeto, execute `powershell -ExecutionPolicy Bypass -File .\publicar_github.ps1`.
 
-Para publicar como privado, use `-Visibility private`. O script não pede nem grava senha ou token no código.
+O script não envia o CSV nem os relatórios Excel; não coloque dados pessoais ou comerciais no GitHub sem autorização.
+
+## Painel interativo em Python
+
+Além do relatório Excel, o projeto oferece um painel web em Streamlit (`app.py`) com filtros por período, categoria e região; indicadores de vendas, lucro, margem e pedidos; gráficos mensais, por categoria e região; e tabela detalhada dos registros filtrados.
+
+Para abrir o painel no PowerShell, na pasta do projeto:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+O painel lê `data/vendas.csv`. O arquivo atual é o conjunto público Superstore, com vendas históricas nos Estados Unidos: são dados publicados para análise, mas não dados atuais de uma loja específica. Os valores estão em dólares americanos. Para analisar uma loja real, substitua o CSV por dados autorizados com colunas equivalentes; o app valida as colunas necessárias ao abrir.
+
+
+
